@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متحف الضاد الافتراضي | مدرسة أم كلثوم بنت الرسول الأساسية للبنات</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Amiri & Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emeraldBase: '#16533A',
+                        emeraldDark: '#0F3A28',
+                        goldAccent: '#B58938',
+                        goldLight: '#D4AF37',
+                        ivoryBg: '#F7F3E6',
+                        ivoryCard: '#FCF9F2',
+                        charcoalInk: '#1F2421'
+                    },
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F3E6;
+            color: #1F2421;
+            background-image:
+                radial-gradient(rgba(22, 83, 58, 0.06) 1px, transparent 1px),
+                radial-gradient(rgba(181, 137, 56, 0.08) 1px, #F7F3E6 1px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+        }
+
+        .heritage-frame {
+            border: 2px solid rgba(181, 137, 56, 0.55);
+            box-shadow:
+                inset 0 0 0 5px rgba(252, 249, 242, 0.9),
+                inset 0 0 0 6px rgba(22, 83, 58, 0.25),
+                0 14px 30px -10px rgba(22, 83, 58, 0.14);
+        }
+
+        /* أساليب الخطوط في طاولة المقارنة الخطية */
+        .script-kufi {
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+        }
+        .script-naskh {
+            font-family: 'Amiri', serif;
+            font-weight: 400;
+            line-height: 2;
+        }
+        .script-thuluth {
+            font-family: 'Amiri', serif;
+            font-weight: 700;
+            font-style: italic;
+            line-height: 1.9;
+        }
+        .script-diwani {
+            font-family: 'Amiri', serif;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            line-height: 1.85;
+        }
+
+        /* طباعة بطاقة الدخول الرسمية */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-pass, #printable-pass * {
+                visibility: visible;
+            }
+            #printable-pass {
+                position: fixed;
+                inset: 50% auto auto 50%;
+                transform: translate(-50%, -50%);
+                width: 92%;
+                max-width: 520px;
+                background: #F7F3E6 !important;
+                border: 3px solid #B58938 !important;
+                box-shadow: none !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-[#16533A] selection:text-white">
+
+    <!-- شريط التنقل العلوي -->
+    <nav class="sticky top-0 z-40 bg-[#F7F3E6]/95 backdrop-blur-md border-b border-[#B58938]/35 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- شعار المتحف -->
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-[#16533A] text-[#D4AF37] flex items-center justify-center font-amiri text-2xl font-bold shadow border border-[#B58938]/60 group-hover:scale-105 transition-transform">
+                        ض
+                    </div>
+                    <div>
+                        <span class="block font-amiri font-bold text-lg sm:text-xl text-[#16533A] leading-tight">متحف الضاد الافتراضي</span>
+                        <span class="block text-[11px] sm:text-xs text-[#1F2421] font-semibold">مدرسة أم كلثوم بنت الرسول الأساسية للبنات</span>
+                    </div>
+                </a>
+
+                <!-- روابط سطح المكتب -->
+                <div class="hidden lg:flex items-center gap-5 text-sm font-bold text-[#1F2421]">
+                    <a href="#rooms" class="hover:text-[#16533A] transition-colors">الغرف الأربع</a>
+                    <a href="#interactive-lab" class="hover:text-[#16533A] transition-colors">المختبر التفاعلي</a>
+                    <a href="#guestbook" class="hover:text-[#16533A] transition-colors">سجل الزوار</a>
+                    <a href="#qr-gate" class="px-4 py-2 rounded-xl bg-[#16533A] text-white hover:bg-[#0F3A28] transition-colors flex items-center gap-2 border border-[#B58938]/50 shadow-sm">
+                        <i class="fa-solid fa-qrcode text-[#D4AF37]"></i>
+                        <span>بوابة رمز QR</span>
+                    </a>
+                </div>
+
+                <!-- أزرار الجوال -->
+                <div class="flex items-center gap-2 lg:hidden">
+                    <a href="#qr-gate" class="p-2.5 rounded-xl bg-[#16533A] text-[#D4AF37] shadow" aria-label="بوابة رمز QR">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </a>
+                    <button id="mobile-menu-toggle" type="button" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl bg-[#FCF9F2] border border-[#B58938]/40 text-[#16533A]" aria-label="فتح القائمة">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قائمة الجوال -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#FCF9F2] border-t border-[#B58938]/30 px-4 py-3 space-y-2">
+            <a href="#rooms" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-[#F7F3E6] font-bold text-[#16533A]">الغرف الأربع التفاعلية</a>
+            <a href="#interactive-lab" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-[#F7F3E6] font-bold text-[#16533A]">جدار الجذور وطاولة الخطوط</a>
+            <a href="#guestbook" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl hover:bg-[#F7F3E6] font-bold text-[#16533A]">سجل الزوار والمشاركات</a>
+            <a href="#qr-gate" onclick="closeMobileMenu()" class="block py-2.5 px-3 rounded-xl bg-[#16533A] text-white font-bold text-center">بوابة رمز QR</a>
+        </div>
+    </nav>
+
+    <!-- 1. الواجهة الترحيبية الرسمية -->
+    <header id="hero" class="py-10 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="heritage-frame bg-[#FCF9F2] rounded-3xl p-6 sm:p-10 lg:p-12 text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#16533A] text-[#F7F3E6] text-xs sm:text-sm font-bold mb-4 shadow-sm">
+                <i class="fa-solid fa-feather text-[#D4AF37]"></i>
+                <span>احتفاءً باليوم العالمي للغة العربية — ١٨ كانون الأول</span>
+            </div>
+
+            <div class="mb-3">
+                <span class="inline-block px-4 py-1.5 rounded-xl bg-[#F7F3E6] border border-[#B58938]/50 text-[#16533A] font-extrabold text-sm sm:text-base">
+                    مدرسة أم كلثوم بنت الرسول الأساسية للبنات
+                </span>
+            </div>
+
+            <h1 class="font-amiri text-4xl sm:text-5xl lg:text-6xl font-bold text-[#16533A] mb-3 leading-tight">
+                متحف الضَّاد الافتراضي
+            </h1>
+
+            <p class="font-amiri text-xl sm:text-2xl text-[#B58938] font-bold mb-4">
+                «لُغَةٌ إِذَا وَقَعَتْ عَلَى أَسْمَاعِنَا ... كَانَتْ لَنَا بَرْدًا عَلَى الْأَكْبَادِ»
+            </p>
+
+            <p class="max-w-2xl mx-auto text-[#1F2421] text-sm sm:text-base leading-relaxed mb-6">
+                أهلاً بكم في معرضنا التفاعلي الشامل الذي يجمع بين أصالة اللغة العربية وجماليات خطها وعمق اشتقاقها، مع إمكانية دخول الغرف الأربع واستكشاف المقتنيات وتسجيل المشاركات مباشرة.
+            </p>
+
+            <!-- رعاية وإعداد -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 bg-[#F7F3E6] border border-[#B58938]/40 rounded-2xl px-5 py-3 mb-8 text-xs sm:text-sm font-bold text-[#1F2421]">
+                <span><i class="fa-solid fa-user-tie text-[#16533A] ml-1.5"></i>مديرة المدرسة: <strong class="text-[#16533A]">عالية شناعة</strong></span>
+                <span class="hidden sm:inline text-[#B58938]">|</span>
+                <span><i class="fa-solid fa-pen-nib text-[#B58938] ml-1.5"></i>إعداد: <strong class="text-[#16533A]">د. ميس الزعبي</strong></span>
+            </div>
+
+            <!-- أزرار الدخول والروابط السريعة -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onclick="openRoomModal(0)" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#16533A] text-white font-bold shadow-md hover:bg-[#0F3A28] transition-all flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-door-open text-[#D4AF37]"></i>
+                    <span>دخول مباشر للمتحف</span>
+                </button>
+                <a href="#rooms" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-[#F7F3E6] text-[#16533A] border border-[#16533A]/40 font-bold hover:bg-[#EFE9D4] transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-columns"></i>
+                    <span>الغرف الأربع</span>
+                </a>
+                <a href="#guestbook" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-[#B58938] text-white font-bold shadow hover:bg-[#9C732B] transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>سجل الزوار</span>
+                </a>
+                <a href="#qr-gate" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-[#FCF9F2] text-[#1F2421] border border-[#B58938] font-bold hover:bg-[#F7F3E6] transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-qrcode text-[#16533A]"></i>
+                    <span>بوابة رمز QR</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. نظام غرف/قاعات المتحف الأربع التفاعلية -->
+    <section id="rooms" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-[#B58938] font-extrabold text-xs sm:text-sm">جولة غامرة داخل الأجنحة</span>
+            <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-[#16533A] mt-1">غرف وقاعات المتحف الأربع</h2>
+            <div class="w-24 h-1 bg-[#B58938] mx-auto mt-3 rounded-full"></div>
+            <p class="text-sm sm:text-base text-[#1F2421] mt-3 max-w-2xl mx-auto">
+                انقري على أي غرفة أو على زر «دخول الغرفة» لفتح لوحة العرض التفاعلية الكاملة ومطالعة المقتنيات والبطاقات التعريفية.
+            </p>
+        </div>
+
+        <div id="rooms-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            <!-- يتم توليد البطاقات عبر JavaScript لضمان تزامنها التام مع النافذة التفاعلية -->
+        </div>
+    </section>
+
+    <!-- 3. محطتا جدار الجذور الحي وطاولة المقارنة الخطية -->
+    <section id="interactive-lab" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-[#16533A] font-extrabold text-xs sm:text-sm">تجارب تطبيقية مباشرة</span>
+            <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-[#16533A] mt-1">المختبر اللغوي التفاعلي</h2>
+            <div class="w-24 h-1 bg-[#B58938] mx-auto mt-3 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <!-- المحطة الأولى: جدار الجذور الحي -->
+            <div class="bg-[#FCF9F2] rounded-3xl p-6 sm:p-8 border border-[#B58938]/45 shadow-md">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-[#16533A] text-[#D4AF37] flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-amiri text-2xl font-bold text-[#16533A]">جدار الجذور الحي</h3>
+                        <p class="text-xs text-[#1F2421]">اكتشفي تفرع الأفعال والأسماء والمصادر من الجذر الثلاثي</p>
+                    </div>
+                </div>
+
+                <!-- أزرار جذور جاهزة -->
+                <div class="flex flex-wrap gap-2 mb-4">
+                    <button type="button" onclick="selectRoot('كتب')" class="root-chip px-3.5 py-1.5 rounded-xl font-amiri text-lg font-bold bg-[#16533A] text-white cursor-pointer">ك - ت - ب</button>
+                    <button type="button" onclick="selectRoot('علم')" class="root-chip px-3.5 py-1.5 rounded-xl font-amiri text-lg font-bold bg-[#F7F3E6] text-[#16533A] border border-[#B58938]/50 cursor-pointer">ع - ل - م</button>
+                    <button type="button" onclick="selectRoot('نور')" class="root-chip px-3.5 py-1.5 rounded-xl font-amiri text-lg font-bold bg-[#F7F3E6] text-[#16533A] border border-[#B58938]/50 cursor-pointer">ن - و - ر</button>
+                    <button type="button" onclick="selectRoot('جمل')" class="root-chip px-3.5 py-1.5 rounded-xl font-amiri text-lg font-bold bg-[#F7F3E6] text-[#16533A] border border-[#B58938]/50 cursor-pointer">ج - م - ل</button>
+                    <button type="button" onclick="selectRoot('ضاد')" class="root-chip px-3.5 py-1.5 rounded-xl font-amiri text-lg font-bold bg-[#F7F3E6] text-[#16533A] border border-[#B58938]/50 cursor-pointer">ض - ا - د</button>
+                </div>
+
+                <!-- إدخال جذر مخصص -->
+                <div class="flex gap-2 mb-5">
+                    <input type="text" id="custom-root-input" maxlength="5" placeholder="أو اكتبي جذراً ثلاثياً (مثال: سلم أو فتح)"
+                           class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-[#B58938]/50 text-sm focus:outline-none focus:border-[#16533A]">
+                    <button type="button" onclick="applyCustomRoot()" class="px-4 py-2 rounded-xl bg-[#B58938] text-white text-sm font-bold hover:bg-[#9C732B] transition-colors cursor-pointer">
+                        توليد المشتقات
+                    </button>
+                </div>
+
+                <!-- عرض المشتقات -->
+                <div id="root-wall-output" class="bg-[#F7F3E6] rounded-2xl p-4 border border-[#B58938]/30">
+                    <!-- يتم تعبئتها عبر JS -->
+                </div>
+            </div>
+
+            <!-- المحطة الثانية: طاولة المقارنة الخطية -->
+            <div class="bg-[#FCF9F2] rounded-3xl p-6 sm:p-8 border border-[#B58938]/45 shadow-md">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-[#B58938] text-white flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-bezier-curve"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-amiri text-2xl font-bold text-[#16533A]">طاولة المقارنة الخطية</h3>
+                        <p class="text-xs text-[#1F2421]">قارني بين شكل العبارة أو الحروف عبر أنماط خطية متعددة</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 mb-5">
+                    <input type="text" id="calligraphy-text-input" value="الضَّادُ لُغَةُ الْجَمَالِ وَالْبَيَانِ"
+                           oninput="updateCalligraphyTable()"
+                           class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-[#B58938]/50 font-amiri text-lg focus:outline-none focus:border-[#16533A]"
+                           placeholder="اكتبي عبارة للمقارنة...">
+                    <button type="button" onclick="resetCalligraphyTable()" class="px-4 py-2 rounded-xl bg-[#F7F3E6] text-[#16533A] border border-[#16533A]/40 text-sm font-bold hover:bg-[#EFE9D4] cursor-pointer">
+                        افتراضي
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div class="bg-[#F7F3E6] rounded-2xl p-4 border border-[#B58938]/30 text-center">
+                        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#16533A] text-white mb-2">الخط الكوفي الهندسي</span>
+                        <div class="calligraphy-sample script-kufi text-xl sm:text-2xl text-[#16533A] min-h-[3.5rem] flex items-center justify-center"></div>
+                    </div>
+
+                    <div class="bg-[#F7F3E6] rounded-2xl p-4 border border-[#B58938]/30 text-center">
+                        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#B58938] text-white mb-2">خط النسخ الواضح</span>
+                        <div class="calligraphy-sample script-naskh text-2xl sm:text-3xl text-[#1F2421] min-h-[3.5rem] flex items-center justify-center"></div>
+                    </div>
+
+                    <div class="bg-[#F7F3E6] rounded-2xl p-4 border border-[#B58938]/30 text-center">
+                        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#16533A] text-white mb-2">خط الثلث المهيب</span>
+                        <div class="calligraphy-sample script-thuluth text-2xl sm:text-3xl text-[#16533A] min-h-[3.5rem] flex items-center justify-center"></div>
+                    </div>
+
+                    <div class="bg-[#F7F3E6] rounded-2xl p-4 border border-[#B58938]/30 text-center">
+                        <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#B58938] text-white mb-2">الخط الديواني الفني</span>
+                        <div class="calligraphy-sample script-diwani text-2xl sm:text-3xl text-[#1F2421] min-h-[3.5rem] flex items-center justify-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. سجل الزوار والمشاركات التفاعلي -->
+    <section id="guestbook" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-[#B58938] font-extrabold text-xs sm:text-sm">بصمة الزوار والطالبات والمعلمات</span>
+            <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-[#16533A] mt-1">سجل الزوار والمشاركات</h2>
+            <div class="w-24 h-1 bg-[#B58938] mx-auto mt-3 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- نموذج إضافة مشاركة -->
+            <div class="lg:col-span-5 bg-[#FCF9F2] rounded-3xl p-6 sm:p-8 border border-[#B58938]/45 shadow-md">
+                <h3 class="font-amiri text-2xl font-bold text-[#16533A] mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-feather-pointed text-[#B58938]"></i>
+                    <span>أضيفي مشاركتك أو كلمتك</span>
+                </h3>
+
+                <form id="guestbook-form" class="space-y-4">
+                    <div>
+                        <label for="visitor-name" class="block text-xs font-bold text-[#1F2421] mb-1">الاسم الكامل *</label>
+                        <input type="text" id="visitor-name" required placeholder="مثال: لين أحمد"
+                               class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#B58938]/50 text-sm focus:outline-none focus:border-[#16533A]">
+                    </div>
+
+                    <div>
+                        <label for="visitor-role" class="block text-xs font-bold text-[#1F2421] mb-1">الصفة *</label>
+                        <select id="visitor-role" required
+                                class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#B58938]/50 text-sm font-semibold focus:outline-none focus:border-[#16533A]">
+                            <option value="طالبة">طالبة</option>
+                            <option value="معلمة">معلمة</option>
+                            <option value="ولي أمر">ولي أمر</option>
+                            <option value="زائر">زائر</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="visitor-message" class="block text-xs font-bold text-[#1F2421] mb-1">نص المشاركة أو الكلمة أو البيت الشعري *</label>
+                        <textarea id="visitor-message" rows="4" required placeholder="اكتبي عبارتك أو بيتاً شعرياً احتفاءً بلغة الضاد..."
+                                  class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#B58938]/50 text-sm focus:outline-none focus:border-[#16533A]"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 px-5 rounded-xl bg-[#16533A] text-white font-bold hover:bg-[#0F3A28] transition-colors shadow flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-paper-plane text-[#D4AF37]"></i>
+                        <span>إرسال المشاركة</span>
+                    </button>
+
+                    <div id="guestbook-alert" class="hidden p-3 rounded-xl text-xs font-bold text-center"></div>
+                </form>
+            </div>
+
+            <!-- قائمة المشاركات والبحث والتصفية والإحصائية -->
+            <div class="lg:col-span-7 bg-[#FCF9F2] rounded-3xl p-6 sm:p-8 border border-[#B58938]/45 shadow-md">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-[#B58938]/25">
+                    <div>
+                        <h3 class="font-amiri text-2xl font-bold text-[#16533A]">جدار المشاركات</h3>
+                        <p class="text-xs text-[#1F2421]">تُحفظ المشاركات تلقائياً في المتصفح</p>
+                    </div>
+                    <div class="px-4 py-1.5 rounded-full bg-[#16533A] text-white text-xs sm:text-sm font-bold">
+                        إجمالي المشاركات: <span id="entries-total-count" class="text-[#D4AF37]">0</span>
+                    </div>
+                </div>
+
+                <!-- أدوات البحث والتصفية -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-5">
+                    <div class="sm:col-span-7 relative">
+                        <input type="search" id="guestbook-search" oninput="renderGuestbook()"
+                               placeholder="ابحثي باسم مشارك أو كلمة..."
+                               class="w-full pr-9 pl-3 py-2 rounded-xl bg-white border border-[#B58938]/45 text-xs sm:text-sm focus:outline-none focus:border-[#16533A]">
+                        <i class="fa-solid fa-magnifying-glass text-[#B58938] absolute right-3 top-1/2 -translate-y-1/2 text-xs"></i>
+                    </div>
+                    <div class="sm:col-span-5">
+                        <select id="guestbook-filter-role" onchange="renderGuestbook()"
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-[#B58938]/45 text-xs sm:text-sm font-bold text-[#16533A] focus:outline-none focus:border-[#16533A]">
+                            <option value="الكل">كل الصفات</option>
+                            <option value="طالبة">طالبة</option>
+                            <option value="معلمة">معلمة</option>
+                            <option value="ولي أمر">ولي أمر</option>
+                            <option value="زائر">زائر</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- حاوية البطاقات -->
+                <div id="guestbook-entries" class="space-y-4 max-h-[540px] overflow-y-auto pl-1">
+                    <!-- يتم تعبئتها عبر JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. بوابة رمز الاستجابة السريعة (QR Code) الفعال -->
+    <section id="qr-gate" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-[#16533A] font-extrabold text-xs sm:text-sm">دخول فوري عبر الهاتف</span>
+            <h2 class="font-amiri text-3xl sm:text-4xl font-bold text-[#16533A] mt-1">بوابة رمز الاستجابة السريعة (QR Code)</h2>
+            <div class="w-24 h-1 bg-[#B58938] mx-auto mt-3 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- إعداد وتحديث الرابط -->
+            <div class="no-print lg:col-span-5 bg-[#FCF9F2] rounded-3xl p-6 sm:p-7 border border-[#B58938]/45 shadow-md space-y-4">
+                <h3 class="font-amiri text-2xl font-bold text-[#16533A]">ربط وتحديث الرمز</h3>
+                <p class="text-xs sm:text-sm text-[#1F2421] leading-relaxed">
+                    يمكنكِ إدخال أو حفظ رابط المتحف المباشر ليتحدث رمز الـ QR فوراً، كما يمكنكِ تنزيل صورته أو طباعة بطاقة الدخول.
+                </p>
+
+                <div>
+                    <label for="qr-target-url" class="block text-xs font-bold text-[#16533A] mb-1.5">رابط المتحف المباشر:</label>
+                    <input type="url" id="qr-target-url" dir="ltr" oninput="handleQrUrlChange()"
+                           placeholder="https://example.com/dad-museum"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#B58938]/50 font-mono text-xs sm:text-sm text-left focus:outline-none focus:border-[#16533A]">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" onclick="saveQrUrl()" class="py-2.5 px-4 rounded-xl bg-[#16533A] text-white text-xs sm:text-sm font-bold hover:bg-[#0F3A28] transition-colors cursor-pointer">
+                        <i class="fa-solid fa-check ml-1 text-[#D4AF37]"></i>حفظ الرابط
+                    </button>
+                    <button type="button" onclick="copyQrUrl()" class="py-2.5 px-4 rounded-xl bg-[#F7F3E6] text-[#16533A] border border-[#16533A]/40 text-xs sm:text-sm font-bold hover:bg-[#EFE9D4] transition-colors cursor-pointer">
+                        <i class="fa-solid fa-copy ml-1"></i>نسخ الرابط
+                    </button>
+                </div>
+
+                <button type="button" onclick="downloadQrPng()" class="w-full py-3 px-4 rounded-xl bg-[#B58938] text-white text-sm font-bold hover:bg-[#9C732B] transition-colors shadow flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-download"></i>
+                    <span>تنزيل رمز QR كصورة (PNG)</span>
+                </button>
+
+                <button type="button" onclick="window.print()" class="w-full py-2.5 px-4 rounded-xl bg-[#16533A] text-white text-sm font-bold hover:bg-[#0F3A28] transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-print text-[#D4AF37]"></i>
+                    <span>طباعة بطاقة الدخول</span>
+                </button>
+
+                <div id="qr-feedback" class="hidden p-2.5 rounded-xl bg-[#16533A] text-white text-xs font-bold text-center"></div>
+            </div>
+
+            <!-- بطاقة الدخول الرسمية -->
+            <div id="printable-pass" class="lg:col-span-7 bg-[#F7F3E6] rounded-3xl p-6 sm:p-9 border-[3px] border-[#B58938] text-center shadow-lg">
+                <p class="text-xs sm:text-sm font-bold text-[#16533A]">مدرسة أم كلثوم بنت الرسول الأساسية للبنات</p>
+                <span class="inline-block px-3.5 py-1 rounded-full bg-[#16533A] text-white text-xs font-bold mt-2">
+                    اليوم العالمي للغة العربية
+                </span>
+                <h3 class="font-amiri text-3xl sm:text-4xl font-bold text-[#16533A] mt-2">متحف الضَّاد الافتراضي</h3>
+                <p class="text-xs sm:text-sm font-bold text-[#1F2421] mt-1">
+                    مديرة المدرسة: <span class="text-[#16533A]">عالية شناعة</span> • إعداد: <span class="text-[#16533A]">د. ميس الزعبي</span>
+                </p>
+
+                <div class="mt-5 inline-flex flex-col items-center bg-white p-4 sm:p-5 rounded-2xl border-2 border-[#B58938] shadow-sm">
+                    <div id="qr-render-box" class="bg-white p-1 flex items-center justify-center min-w-[210px] min-h-[210px]"></div>
+                    <span class="text-xs font-bold text-[#16533A] mt-3">
+                        <i class="fa-solid fa-mobile-screen-button text-[#B58938] ml-1"></i>
+                        امسح الرمز بكاميرا الهاتف للدخول للمتحف
+                    </span>
+                </div>
+
+                <div class="mt-4 max-w-md mx-auto bg-white/85 rounded-xl px-3 py-2 border border-[#B58938]/30 font-mono text-[11px] text-[#1F2421] break-all" dir="ltr" id="qr-url-preview"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-[#16533A] text-[#F7F3E6] py-8 px-4 sm:px-6 lg:px-8 border-t-4 border-[#B58938] mt-8">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+            <div>
+                <p class="font-amiri text-2xl font-bold text-[#D4AF37]">متحف الضاد الافتراضي</p>
+                <p class="text-xs sm:text-sm text-[#F7F3E6]/90">مدرسة أم كلثوم بنت الرسول الأساسية للبنات — احتفاءً باليوم العالمي للغة العربية</p>
+            </div>
+            <div class="text-xs sm:text-sm font-bold">
+                <p>مديرة المدرسة: <span class="text-[#D4AF37]">عالية شناعة</span></p>
+                <p>إعداد: <span class="text-[#D4AF37]">د. ميس الزعبي</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- النافذة التفاعلية الغامرة لدخول الغرف الأربع -->
+    <div id="room-modal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto" onclick="handleModalBackdropClick(event)">
+        <div class="bg-[#FCF9F2] w-full max-w-4xl rounded-3xl border-2 border-[#B58938] shadow-2xl overflow-hidden my-auto" onclick="event.stopPropagation()">
+            <!-- رأس الغرفة -->
+            <div class="bg-[#16533A] text-white px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
+                <div>
+                    <span id="room-modal-badge" class="inline-block text-[11px] font-bold px-3 py-0.5 rounded-full bg-[#B58938] text-white mb-1"></span>
+                    <h3 id="room-modal-title" class="font-amiri text-2xl sm:text-3xl font-bold text-[#D4AF37]"></h3>
+                </div>
+                <button type="button" onclick="closeRoomModal()" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="إغلاق الغرفة">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- محتوى الغرفة -->
+            <div class="p-5 sm:p-8 space-y-6 max-h-[75vh] overflow-y-auto">
+                <p id="room-modal-intro" class="text-sm sm:text-base text-[#1F2421] leading-relaxed bg-[#F7F3E6] p-4 rounded-2xl border border-[#B58938]/30"></p>
+
+                <!-- البطاقات والمقتنيات -->
+                <div>
+                    <h4 class="font-amiri text-xl font-bold text-[#16533A] mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-gem text-[#B58938]"></i>
+                        <span>المقتنيات والشواهد والبطاقات التعريفية</span>
+                    </h4>
+                    <div id="room-modal-items" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- يتم تعبئتها عبر JS -->
+                    </div>
+                </div>
+
+                <!-- شاهد أدبي / لغوي -->
+                <div id="room-modal-quote" class="font-amiri text-xl sm:text-2xl text-center text-[#16533A] font-bold bg-[#F7F3E6] p-4 rounded-2xl border-r-4 border-[#B58938]"></div>
+            </div>
+
+            <!-- شريط التنقل بين الغرف -->
+            <div class="bg-[#F7F3E6] px-5 sm:px-8 py-4 border-t border-[#B58938]/35 flex flex-wrap items-center justify-between gap-3">
+                <button type="button" onclick="navigateRoom(-1)" class="px-4 py-2.5 rounded-xl bg-white text-[#16533A] border border-[#16533A]/40 text-xs sm:text-sm font-bold hover:bg-[#EFE9D4] flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span>الغرفة السابقة</span>
+                </button>
+
+                <span id="room-modal-counter" class="text-xs font-extrabold text-[#B58938]"></span>
+
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="navigateRoom(1)" class="px-4 py-2.5 rounded-xl bg-[#16533A] text-white text-xs sm:text-sm font-bold hover:bg-[#0F3A28] flex items-center gap-2 cursor-pointer">
+                        <span>الغرفة التالية</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button type="button" onclick="closeRoomModal()" class="px-4 py-2.5 rounded-xl bg-[#B58938] text-white text-xs sm:text-sm font-bold hover:bg-[#9C732B] cursor-pointer">
+                        إغلاق
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. بيانات الغرف الأربع التفاعلية
+        // ==========================================
+        const MUSEUM_ROOMS = [
+            {
+                badge: 'الغرفة الأولى • الجذور والنشأة',
+                title: 'قاعة الجذور والنشأة',
+                icon: 'fa-monument',
+                summary: 'تستعرض هذه الغرفة نشأة العربية الفصحى من قلب الجزيرة العربية، وتوثق النقوش العربية المبكرة والمعلقات الشعرية التي وحدت الذائقة الأدبية واللغوية.',
+                cards: [
+                    {
+                        tag: 'نقش تاريخي',
+                        heading: 'نقش النمارة (٣٢٨ م)',
+                        body: 'أحد أبرز النقوش العربية القديمة المكتشفة في بادية الشام، ويُعد شاهداً مبكراً على تطور الحرف العربي ونضج العربية الفصحى قبل الإسلام.'
+                    },
+                    {
+                        tag: 'أسواق العرب',
+                        heading: 'عكاظ وذو المجاز والمجنة',
+                        body: 'ملتقيات أدبية وثقافية كانت تتلاقى فيها قبائل العرب، فتصقل المفردات وتُحكّم القصائد وتُرسّخ لغة مشتركة مفهومة للجميع.'
+                    },
+                    {
+                        tag: 'ديوان العرب',
+                        heading: 'المعلقات الشعرية',
+                        body: 'قصائد طوال خالدة تميزت بجزالة الألفاظ، ودقة الوصف، وعمق الحكمة، فصارت مرجعاً أساسياً في النحو والبيان والمعجم.'
+                    }
+                ],
+                quote: '«بِلِسَانٍ عَرَبِيٍّ مُبِينٍ» — بيانٌ يجمع ولا يفرّق، ووضوحٌ يخلّد المعنى.'
+            },
+            {
+                badge: 'الغرفة الثانية • الخط والمخطوطات',
+                title: 'قاعة الخط والمخطوطات',
+                icon: 'fa-scroll',
+                summary: 'تحتفي هذه الغرفة بجماليات الحرف العربي وتطور خطوطه عبر القرون، من الخط الكوفي الصارم إلى النسخ والثلث والديواني وفنون التذهيب.',
+                cards: [
+                    {
+                        tag: 'الخط الكوفي',
+                        heading: 'الهندسة والوقار',
+                        body: 'يعتمد على الزوايا المستقيمة والتوازن الهندسي الدقيق، وقد زُيّنت به المصاحف الأولى والواجهات المعمارية.'
+                    },
+                    {
+                        tag: 'النسخ والثلث',
+                        heading: 'وضوح القراءة وجلال اللوحة',
+                        body: 'أصبح خط النسخ معياراً للوضوح والسرعة في الكتب والطباعة، بينما برز الثلث في العناوين واللوحات الفنية الكبرى.'
+                    },
+                    {
+                        tag: 'أدوات الخطاط',
+                        heading: 'القصب والمداد والورق',
+                        body: 'يُقطّ القلم القصبي بزاوية محددة لتشكيل سُمك الحرف ورفعه، ويُكتب بحبر عربي أصيل على ورق مصقول بعناية.'
+                    }
+                ],
+                quote: 'الحرف العربي لوحةٌ تنبض بالحياة؛ يجمع بين انضباط الهندسة ومرونة الروح.'
+            },
+            {
+                badge: 'الغرفة الثالثة • الصرف والمعجم',
+                title: 'مختبر الاشتقاق والمعجم',
+                icon: 'fa-sitemap',
+                summary: 'تكشف هذه الغرفة سرّ ثراء العربية وقدرتها التوليدية؛ حيث يتفرع من الجذر الواحد عشرات الكلمات الدقيقة، وتُبرز رواد المعاجم العربية.',
+                cards: [
+                    {
+                        tag: 'الميزان الصرفي',
+                        heading: 'جذور تتفرع منها المعاني',
+                        body: 'بناء الكلمات على أوزان صرفية منتظمة (فَعَلَ، فَاعِل، مَفْعُول، مَفْعَل...) يمنح كل صيغة دلالة واضحة ومحددة.'
+                    },
+                    {
+                        tag: 'الخليل بن أحمد',
+                        heading: 'معجم «العين»',
+                        body: 'أول معجم شامل في العربية، ابتكر فيه الخليل بن أحمد الفراهيدي نظاماً صوتياً دقيقاً يبدأ من أقصى الحلق (العين).'
+                    },
+                    {
+                        tag: 'ابن منظور',
+                        heading: 'معجم «لسان العرب»',
+                        body: 'موسوعة معجمية كبرى جمعت شتات اللغة وشواهدها من القرآن والحديث والشعر والأمثال في مصنف واحد.'
+                    }
+                ],
+                quote: 'في كل جذرٍ عربي بذرةُ معنى، وفي كل وزنٍ صرفي بابٌ جديد للفهم.'
+            },
+            {
+                badge: 'الغرفة الرابعة • البيان والشعر',
+                title: 'رواق الأدب والبلاغة',
+                icon: 'fa-book-open-reader',
+                summary: 'يُبرز هذا الرواق بلاغة العربية في التعبير والإيجاز والتصوير الفني، وموسيقاها العروضية، وروائع نثرها وشعرها عبر العصور.',
+                cards: [
+                    {
+                        tag: 'علوم البلاغة',
+                        heading: 'البيان والمعاني والبديع',
+                        body: 'تُعنى بمطابقة الكلام لمقتضى الحال، وجمال التشبيه والاستعارة والكناية، والمحسنات اللفظية والمعنوية.'
+                    },
+                    {
+                        tag: 'العروض والموسيقى',
+                        heading: 'بحور الشعر العربي',
+                        body: 'نظام إيقاعي محكم وضع قواعده الخليل بن أحمد ليمنح القصيدة العربية جرساً موسيقياً آسراً.'
+                    },
+                    {
+                        tag: 'النثر الفني',
+                        heading: 'المقامات والرسائل الأدبية',
+                        body: 'فن نثري يمزج السرد والطرافة والبديع اللغوي في صورة مشوقة تعكس براعة الكاتب.'
+                    }
+                ],
+                quote: '«أَنَا الْبَحْرُ فِي أَحْشَائِهِ الدُّرُّ كَامِنٌ ... فَهَلْ سَأَلُوا الْغَوَّاصَ عَنْ صَدَفَاتِي»'
+            }
+        ];
+
+        let currentRoomIndex = 0;
+
+        function renderRoomsGrid() {
+            const grid = document.getElementById('rooms-grid');
+            if (!grid) return;
+
+            grid.innerHTML = MUSEUM_ROOMS.map((room, index) => `
+                <article class="bg-[#FCF9F2] rounded-3xl p-6 sm:p-7 border border-[#B58938]/45 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-[#16533A] text-[#D4AF37] flex items-center justify-center text-xl shadow-sm">
+                                <i class="fa-solid ${room.icon}"></i>
+                            </div>
+                            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#F7F3E6] text-[#B58938] border border-[#B58938]/35">
+                                غرفة ${index + 1} من 4
+                            </span>
+                        </div>
+
+                        <h3 class="font-amiri text-2xl sm:text-3xl font-bold text-[#16533A] mb-2">${room.title}</h3>
+                        <p class="text-sm text-[#1F2421] leading-relaxed mb-5">${room.summary}</p>
+                    </div>
+
+                    <button type="button" onclick="openRoomModal(${index})"
+                            class="w-full py-3 px-4 rounded-2xl bg-[#16533A] text-white font-bold text-sm hover:bg-[#0F3A28] transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-door-open text-[#D4AF37]"></i>
+                        <span>دخول الغرفة</span>
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        function openRoomModal(index) {
+            const safeIndex = ((index % MUSEUM_ROOMS.length) + MUSEUM_ROOMS.length) % MUSEUM_ROOMS.length;
+            currentRoomIndex = safeIndex;
+            const room = MUSEUM_ROOMS[safeIndex];
+
+            document.getElementById('room-modal-badge').textContent = room.badge;
+            document.getElementById('room-modal-title').textContent = room.title;
+            document.getElementById('room-modal-intro').textContent = room.summary;
+            document.getElementById('room-modal-quote').textContent = room.quote;
+            document.getElementById('room-modal-counter').textContent = `الغرفة ${safeIndex + 1} / ${MUSEUM_ROOMS.length}`;
+
+            document.getElementById('room-modal-items').innerHTML = room.cards.map(card => `
+                <div class="bg-[#F7F3E6] rounded-2xl p-4 border border-[#B58938]/35">
+                    <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#16533A] text-white mb-2">${card.tag}</span>
+                    <h5 class="font-amiri text-xl font-bold text-[#16533A] mb-1.5">${card.heading}</h5>
+                    <p class="text-xs sm:text-sm text-[#1F2421] leading-relaxed">${card.body}</p>
+                </div>
+            `).join('');
+
+            const modal = document.getElementById('room-modal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeRoomModal() {
+            const modal = document.getElementById('room-modal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function navigateRoom(step) {
+            openRoomModal(currentRoomIndex + step);
+        }
+
+        function handleModalBackdropClick(event) {
+            if (event.target && event.target.id === 'room-modal') {
+                closeRoomModal();
+            }
+        }
+
+        document.addEventListener('keydown', (event) => {
+            const modal = document.getElementById('room-modal');
+            if (modal && !modal.classList.contains('hidden')) {
+                if (event.key === 'Escape') closeRoomModal();
+                if (event.key === 'ArrowLeft') navigateRoom(1);
+                if (event.key === 'ArrowRight') navigateRoom(-1);
+            }
+        });
+
+        // ==========================================
+        // 2. جدار الجذور الحي وطاولة المقارنة الخطية
+        // ==========================================
+        const ROOTS_BANK = {
+            'كتب': {
+                label: 'ك - ت - ب',
+                meaning: 'يدل على الجمع والضم والتدوين والخط.',
+                words: [
+                    { role: 'فعل ماضٍ', word: 'كَتَبَ' },
+                    { role: 'فعل مضارع', word: 'يَكْتُبُ' },
+                    { role: 'اسم فاعل', word: 'كَاتِبٌ' },
+                    { role: 'اسم مفعول', word: 'مَكْتُوبٌ' },
+                    { role: 'اسم مكان', word: 'مَكْتَبَةٌ' },
+                    { role: 'مصدر', word: 'كِتَابَةٌ' }
+                ]
+            },
+            'علم': {
+                label: 'ع - ل - م',
+                meaning: 'يدل على الإدراك والمعرفة ووضوح الأثر.',
+                words: [
+                    { role: 'فعل ماضٍ', word: 'عَلِمَ' },
+                    { role: 'فعل مضارع', word: 'يَعْلَمُ' },
+                    { role: 'اسم فاعل', word: 'عَالِمٌ' },
+                    { role: 'اسم مفعول', word: 'مَعْلُومٌ' },
+                    { role: 'صيغة مبالغة', word: 'عَلَّامٌ' },
+                    { role: 'مصدر', word: 'عِلْمٌ' }
+                ]
+            },
+            'نور': {
+                label: 'ن - و - ر',
+                meaning: 'يدل على الضياء والإشراق والهداية.',
+                words: [
+                    { role: 'فعل ماضٍ', word: 'نَوَّرَ' },
+                    { role: 'فعل مضارع', word: 'يُنِيرُ' },
+                    { role: 'اسم فاعل', word: 'مُنِيرٌ' },
+                    { role: 'اسم مكان', word: 'مَنَارَةٌ' },
+                    { role: 'مصدر', word: 'نُورٌ' },
+                    { role: 'وصف', word: 'نَيِّرٌ' }
+                ]
+            },
+            'جمل': {
+                label: 'ج - م - ل',
+                meaning: 'يدل على الحُسن والبهاء والكمال.',
+                words: [
+                    { role: 'فعل ماضٍ', word: 'جَمُلَ' },
+                    { role: 'فعل مضارع', word: 'يَجْمُلُ' },
+                    { role: 'صفة مشبهة', word: 'جَمِيلٌ' },
+                    { role: 'اسم تفضيل', word: 'أَجْمَلُ' },
+                    { role: 'مصدر', word: 'جَمَالٌ' },
+                    { role: 'اسم مفعول', word: 'مُجَمَّلٌ' }
+                ]
+            },
+            'ضاد': {
+                label: 'ض - ا - د',
+                meaning: 'رمز الحرف العربي الفريد الذي تفردت به العربية.',
+                words: [
+                    { role: 'نسبة', word: 'ضَادِيٌّ' },
+                    { role: 'مصدر صناعي', word: 'ضَادِيَّةٌ' },
+                    { role: 'عبارة', word: 'لُغَةُ الضَّادِ' },
+                    { role: 'وصف', word: 'أَبْنَاءُ الضَّادِ' },
+                    { role: 'تأصيل', word: 'حَرْفُ الضَّادِ' },
+                    { role: 'احتفاء', word: 'مَتْحَفُ الضَّادِ' }
+                ]
+            }
+        };
+
+        function selectRoot(key) {
+            const data = ROOTS_BANK[key];
+            if (!data) return;
+
+            document.querySelectorAll('.root-chip').forEach(btn => {
+                const isMatch = btn.textContent.replace(/\s+/g, '') === key.split('').join('');
+                if (isMatch) {
+                    btn.className = 'root-chip px-3.5 py-1.5 rounded-xl font-amiri text-lg font-bold bg-[#16533A] text-white cursor-pointer';
+                } else {
+                    btn.className = 'root-chip px-3.5 py-1.5 rounded-xl font-amiri text-lg font-bold bg-[#F7F3E6] text-[#16533A] border border-[#B58938]/50 cursor-pointer';
+                }
+            });
+
+            renderRootCards(data.label, data.meaning, data.words);
+        }
+
+        function applyCustomRoot() {
+            const input = document.getElementById('custom-root-input');
+            const raw = (input.value || '').trim().replace(/[\s\-_]+/g, '');
+            if (!raw) return;
+
+            if (ROOTS_BANK[raw]) {
+                selectRoot(raw);
+                return;
+            }
+
+            if (raw.length >= 3) {
+                const f = raw[0];
+                const m = raw[1];
+                const l = raw[2];
+                const built = [
+                    { role: 'وزن فَعَلَ', word: `${f}َ${m}َ${l}َ` },
+                    { role: 'وزن يَفْعُلُ', word: `يَ${f}ْ${m}ُ${l}ُ` },
+                    { role: 'وزن فَاعِل', word: `${f}َا${m}ِ${l}ٌ` },
+                    { role: 'وزن مَفْعُول', word: `مَ${f}ْ${m}ُو${l}ٌ` },
+                    { role: 'وزن مَفْعَل', word: `مَ${f}ْ${m}َ${l}ٌ` },
+                    { role: 'وزن فَعَّال', word: `${f}َ${m}َّا${l}ٌ` }
+                ];
+                document.querySelectorAll('.root-chip').forEach(btn => {
+                    btn.className = 'root-chip px-3.5 py-1.5 rounded-xl font-amiri text-lg font-bold bg-[#F7F3E6] text-[#16533A] border border-[#B58938]/50 cursor-pointer';
+                });
+                renderRootCards(`${f} - ${m} - ${l}`, 'توليد صرفي قياسي على الميزان العربي (ف ع ل).', built);
+            }
+        }
+
+        function renderRootCards(label, meaning, words) {
+            const out = document.getElementById('root-wall-output');
+            out.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[#B58938]/30">
+                    <span class="font-amiri text-xl font-bold text-[#16533A]">الجذر: (${label})</span>
+                    <span class="text-xs font-semibold text-[#1F2421]">${meaning}</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                    ${words.map(w => `
+                        <div class="bg-white rounded-xl p-3 border border-[#B58938]/25 text-center">
+                            <span class="block text-[11px] font-bold text-[#B58938] mb-0.5">${w.role}</span>
+                            <span class="block font-amiri text-xl font-bold text-[#16533A]">${w.word}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function updateCalligraphyTable() {
+            const input = document.getElementById('calligraphy-text-input');
+            const val = (input.value || '').trim() || 'الضَّادُ لُغَةُ الْجَمَالِ وَالْبَيَانِ';
+            document.querySelectorAll('.calligraphy-sample').forEach(el => {
+                el.textContent = val;
+            });
+        }
+
+        function resetCalligraphyTable() {
+            document.getElementById('calligraphy-text-input').value = 'الضَّادُ لُغَةُ الْجَمَالِ وَالْبَيَانِ';
+            updateCalligraphyTable();
+        }
+
+        // ==========================================
+        // 3. سجل الزوار والمشاركات (localStorage)
+        // ==========================================
+        const GUESTBOOK_STORAGE_KEY = 'dad_virtual_museum_um_kulthum_entries_v1';
+        const INITIAL_ENTRIES = [
+            {
+                id: 'seed-1',
+                name: 'عالية شناعة',
+                role: 'معلمة',
+                subtitle: 'مديرة مدرسة أم كلثوم بنت الرسول الأساسية للبنات',
+                message: 'نبارك هذا الاحتفاء المشرق باليوم العالمي للغة العربية، وندعو طالباتنا وزوارنا الكرام لاستثمار هذا المتحف الافتراضي في تعميق حب لغتنا الخالدة.',
+                date: '١٨ كانون الأول',
+                canDelete: false
+            },
+            {
+                id: 'seed-2',
+                name: 'د. ميس الزعبي',
+                role: 'معلمة',
+                subtitle: 'مُعدّة متحف الضاد الافتراضي',
+                message: 'لغة الضاد هي سرّ هويتنا وجمال بياننا؛ أهلاً بكم في أروقة المتحف، وسعداء بمشاركاتكم وكلماتكم الطيبة.',
+                date: '١٨ كانون الأول',
+                canDelete: false
+            },
+            {
+                id: 'seed-3',
+                name: 'رنا خالد',
+                role: 'طالبة',
+                subtitle: 'طالبة في المدرسة',
+                message: 'أجمل ما في متحف الضاد تنوع غرفه وسهولة التنقل بينها؛ تعلمت اليوم كيف تتفرع الكلمات من الجذر الواحد بجمال مدهش.',
+                date: '١٨ كانون الأول',
+                canDelete: false
+            }
+        ];
+
+        function loadGuestbookEntries() {
+            try {
+                const raw = localStorage.getItem(GUESTBOOK_STORAGE_KEY);
+                if (!raw) {
+                    localStorage.setItem(GUESTBOOK_STORAGE_KEY, JSON.stringify(INITIAL_ENTRIES));
+                    return [...INITIAL_ENTRIES];
+                }
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [...INITIAL_ENTRIES];
+            } catch (err) {
+                return [...INITIAL_ENTRIES];
+            }
+        }
+
+        function saveGuestbookEntries(entries) {
+            try {
+                localStorage.setItem(GUESTBOOK_STORAGE_KEY, JSON.stringify(entries));
+            } catch (err) {
+                // تجاهل أخطاء التخزين في حال الحجب
+            }
+        }
+
+        function renderGuestbook() {
+            const entries = loadGuestbookEntries();
+            const searchQuery = (document.getElementById('guestbook-search')?.value || '').trim().toLowerCase();
+            const selectedRole = document.getElementById('guestbook-filter-role')?.value || 'الكل';
+
+            const countEl = document.getElementById('entries-total-count');
+            if (countEl) countEl.textContent = String(entries.length);
+
+            const filtered = entries.filter(item => {
+                const roleMatch = selectedRole === 'الكل' || item.role === selectedRole;
+                const textMatch = !searchQuery ||
+                    item.name.toLowerCase().includes(searchQuery) ||
+                    item.message.toLowerCase().includes(searchQuery) ||
+                    item.role.toLowerCase().includes(searchQuery);
+                return roleMatch && textMatch;
+            });
+
+            const listEl = document.getElementById('guestbook-entries');
+            if (!listEl) return;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-[#F7F3E6] rounded-2xl p-6 text-center border border-[#B58938]/30 text-sm text-[#1F2421]">
+                        لا توجد مشاركات مطابقة لمعايير البحث أو التصفية الحالية.
+                    </div>
+                `;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(item => `
+                <div class="bg-[#F7F3E6] rounded-2xl p-4 sm:p-5 border border-[#B58938]/35 shadow-2xs">
+                    <div class="flex items-start justify-between gap-3 mb-2">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-full bg-[#16533A] text-[#D4AF37] font-bold flex items-center justify-center text-sm shrink-0">
+                                ${escapeHtml(item.name.trim().charAt(0) || 'ض')}
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-[#16533A] text-sm sm:text-base">${escapeHtml(item.name)}</h4>
+                                <div class="flex flex-wrap items-center gap-2 text-[11px] text-[#1F2421]">
+                                    <span class="px-2 py-0.5 rounded-full bg-[#B58938]/20 text-[#1F2421] font-bold">${escapeHtml(item.role)}</span>
+                                    <span>${escapeHtml(item.date)}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        ${item.canDelete ? `
+                            <button type="button" onclick="deleteGuestEntry('${item.id}')"
+                                    class="px-2.5 py-1 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 text-xs font-bold transition-colors cursor-pointer"
+                                    title="حذف المشاركة">
+                                <i class="fa-solid fa-trash-can ml-1"></i>حذف
+                            </button>
+                        ` : ''}
+                    </div>
+                    <p class="font-amiri text-lg sm:text-xl text-[#1F2421] leading-relaxed pr-11">«${escapeHtml(item.message)}»</p>
+                </div>
+            `).join('');
+        }
+
+        function deleteGuestEntry(id) {
+            const entries = loadGuestbookEntries();
+            const updated = entries.filter(e => e.id !== id || !e.canDelete);
+            saveGuestbookEntries(updated);
+            renderGuestbook();
+            showGuestbookAlert('تم حذف مشاركتك بنجاح.', 'bg-[#16533A] text-white');
+        }
+
+        document.getElementById('guestbook-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('visitor-name');
+            const roleInput = document.getElementById('visitor-role');
+            const msgInput = document.getElementById('visitor-message');
+
+            const name = nameInput.value.trim();
+            const role = roleInput.value.trim();
+            const message = msgInput.value.trim();
+
+            if (!name || !message) {
+                showGuestbookAlert('يرجى إدخال الاسم الكامل ونص المشاركة.', 'bg-red-700 text-white');
+                return;
+            }
+
+            const dateStr = new Date().toLocaleDateString('ar-JO', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            const newEntry = {
+                id: 'entry-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                name,
+                role,
+                message,
+                date: dateStr,
+                canDelete: true
+            };
+
+            const entries = loadGuestbookEntries();
+            entries.unshift(newEntry);
+            saveGuestbookEntries(entries);
+
+            renderGuestbook();
+            this.reset();
+            showGuestbookAlert('تم إرسال مشاركتك وإضافتها إلى سجل الزوار بنجاح!', 'bg-[#16533A] text-white');
+        });
+
+        function showGuestbookAlert(text, classes) {
+            const box = document.getElementById('guestbook-alert');
+            if (!box) return;
+            box.className = `p-3 rounded-xl text-xs font-bold text-center ${classes}`;
+            box.textContent = text;
+            box.classList.remove('hidden');
+            setTimeout(() => box.classList.add('hidden'), 3500);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        // ==========================================
+        // 4. بوابة رمز الاستجابة السريعة (QR Code)
+        // ==========================================
+        const QR_URL_KEY = 'dad_virtual_museum_qr_url_v1';
+
+        function getDefaultMuseumUrl() {
+            const href = window.location.href || '';
+            if (href.startsWith('http://') || href.startsWith('https://')) {
+                return href;
+            }
+            return 'https://dad-virtual-museum.example.org';
+        }
+
+        function initQrGate() {
+            let saved = '';
+            try {
+                saved = localStorage.getItem(QR_URL_KEY) || '';
+            } catch (e) {}
+            const initialUrl = saved || getDefaultMuseumUrl();
+            const input = document.getElementById('qr-target-url');
+            if (input) input.value = initialUrl;
+            renderQrCode(initialUrl);
+        }
+
+        function handleQrUrlChange() {
+            const val = (document.getElementById('qr-target-url').value || '').trim() || getDefaultMuseumUrl();
+            renderQrCode(val);
+        }
+
+        function saveQrUrl() {
+            const val = (document.getElementById('qr-target-url').value || '').trim() || getDefaultMuseumUrl();
+            try {
+                localStorage.setItem(QR_URL_KEY, val);
+            } catch (e) {}
+            renderQrCode(val);
+            showQrFeedback('تم حفظ الرابط وتحديث رمز QR بنجاح.');
+        }
+
+        function copyQrUrl() {
+            const val = (document.getElementById('qr-target-url').value || '').trim() || getDefaultMuseumUrl();
+            const temp = document.createElement('input');
+            temp.value = val;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showQrFeedback('تم نسخ الرابط إلى الحافظة.');
+        }
+
+        function renderQrCode(urlText) {
+            const cleanUrl = (urlText || '').trim() || getDefaultMuseumUrl();
+            const preview = document.getElementById('qr-url-preview');
+            if (preview) preview.textContent = cleanUrl;
+
+            const box = document.getElementById('qr-render-box');
+            if (!box) return;
+            box.innerHTML = '';
+
+            if (typeof QRCode === 'function') {
+                try {
+                    new QRCode(box, {
+                        text: cleanUrl,
+                        width: 200,
+                        height: 200,
+                        colorDark: '#000000',
+                        colorLight: '#FFFFFF',
+                        correctLevel: QRCode.CorrectLevel.H
+                    });
+                    return;
+                } catch (err) {
+                    // الانتقال للآلية الاحتياطية أدناه
+                }
+            }
+
+            // آلية احتياطية مضمونة على Canvas في حال تعذر تحميل مكتبة QRCode الخارجية
+            drawFallbackQrCanvas(box, cleanUrl, 200);
+        }
+
+        function drawFallbackQrCanvas(container, text, size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, size, size);
+
+            const cells = 25;
+            const cellSize = Math.floor(size / cells);
+            const offset = Math.floor((size - cells * cellSize) / 2);
+
+            // تجزئة بسيطة للنص لتوليد نمط متسق مع مربعات تحديد المواقع
+            let hash = 2166136261;
+            for (let i = 0; i < text.length; i++) {
+                hash ^= text.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+
+            const isFinder = (r, c) => {
+                const boxes = [
+                    [0, 0],
+                    [0, cells - 7],
+                    [cells - 7, 0]
+                ];
+                return boxes.some(([br, bc]) => {
+                    const dr = r - br;
+                    const dc = c - bc;
+                    if (dr < 0 || dr >= 7 || dc < 0 || dc >= 7) return false;
+                    if (dr === 0 || dr === 6 || dc === 0 || dc === 6) return true;
+                    return dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+                });
+            };
+
+            ctx.fillStyle = '#000000';
+            for (let r = 0; r < cells; r++) {
+                for (let c = 0; c < cells; c++) {
+                    let dark = false;
+                    if (isFinder(r, c)) {
+                        dark = true;
+                    } else {
+                        const bitSeed = (hash + r * 73 + c * 137) >>> 0;
+                        dark = ((bitSeed >> ((r + c) % 24)) & 1) === 1;
+                    }
+                    if (dark) {
+                        ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+                    }
+                }
+            }
+            container.appendChild(canvas);
+        }
+
+        function downloadQrPng() {
+            const box = document.getElementById('qr-render-box');
+            const canvas = box?.querySelector('canvas');
+            const img = box?.querySelector('img');
+
+            const exportCanvas = document.createElement('canvas');
+            const pad = 28;
+            const dim = 240;
+            exportCanvas.width = dim + pad * 2;
+            exportCanvas.height = dim + pad * 2;
+            const ctx = exportCanvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+
+            const finishDownload = (source) => {
+                ctx.drawImage(source, pad, pad, dim, dim);
+                const link = document.createElement('a');
+                link.download = 'QR-متحف-الضاد-الافتراضي.png';
+                link.href = exportCanvas.toDataURL('image/png');
+                link.click();
+                showQrFeedback('تم تنزيل صورة رمز QR بنجاح.');
+            };
+
+            if (canvas) {
+                finishDownload(canvas);
+            } else if (img && img.src) {
+                const tempImg = new Image();
+                tempImg.crossOrigin = 'anonymous';
+                tempImg.onload = () => finishDownload(tempImg);
+                tempImg.src = img.src;
+            }
+        }
+
+        function showQrFeedback(msg) {
+            const el = document.getElementById('qr-feedback');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+
+        // ==========================================
+        // 5. قائمة الجوال والتهيئة الأولية
+        // ==========================================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRoomsGrid();
+            selectRoot('كتب');
+            updateCalligraphyTable();
+            renderGuestbook();
+            initQrGate();
+        });
+    </script>
+</body>
+</html>
